@@ -4,6 +4,7 @@ namespace App\Controller;
 use App\Controller\AccueilController;
 use App\Controller\RegisterController;
 use App\Controller\LoginController;
+use \App\Controller\DashboardController;
 
 class Route
 {
@@ -26,6 +27,14 @@ class Route
                 break;
             case 'logout':
                 LoginController::logout();
+                break;
+            case 'dashboard':
+                $controller = new DashboardController();
+                $controller->index();
+                break;
+            case 'edit-user':
+                $controller = new DashboardController();
+                $controller->edit();
                 break;
             default:
                 echo "<h2>Erreur 404 : page non trouvée</h2>";
