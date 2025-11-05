@@ -4,7 +4,7 @@ namespace App\Controller;
 use App\Repository\LivreRepository;
 use App\Repository\UtilisateurRepository;
 use App\Model\Utilisateur;
-use PDO;
+use App\Db\Database;
 
 class DashboardController
 {
@@ -19,7 +19,7 @@ class DashboardController
             exit;
         }
 
-        $pdo = new PDO('mysql:host=localhost;dbname=bibliotheque;charset=utf8', 'test', 'test');
+        $pdo = $pdo = Database::getConnection();
         $this->livreRepo = new LivreRepository($pdo);
         $this->userRepo = new UtilisateurRepository($pdo);
     }

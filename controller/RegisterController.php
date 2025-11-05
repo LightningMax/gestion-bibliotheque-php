@@ -3,7 +3,7 @@ namespace App\Controller;
 
 use App\Repository\UtilisateurRepository;
 use App\Model\Utilisateur;
-use PDO;
+use App\Db\Database;
 
 class RegisterController
 {
@@ -11,7 +11,7 @@ class RegisterController
 
     public function __construct()
     {
-        $pdo = new PDO('mysql:host=localhost;dbname=bibliotheque;charset=utf8', 'test', 'test');
+        $pdo = $pdo = Database::getConnection();
         $this->repo = new UtilisateurRepository($pdo);
     }
 

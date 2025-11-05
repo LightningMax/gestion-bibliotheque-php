@@ -2,7 +2,7 @@
 namespace App\Controller;
 
 use App\Repository\LoginRepository;
-use PDO;
+use App\Db\Database;
 
 class LoginController
 {
@@ -11,7 +11,7 @@ class LoginController
     public function __construct()
     {
         session_start();
-        $pdo = new PDO('mysql:host=localhost;dbname=bibliotheque;charset=utf8', 'test', 'test');
+        $pdo = $pdo = Database::getConnection();
         $this->repo = new LoginRepository($pdo);
     }
 

@@ -3,7 +3,7 @@ namespace App\Controller;
 
 use App\Model\Livre;
 use App\Repository\LivreRepository;
-use PDO;
+use App\Db\Database;
 
 class AccueilController
 {
@@ -11,7 +11,7 @@ class AccueilController
 
     public function __construct()
     {
-        $pdo = new PDO('mysql:host=localhost;dbname=bibliotheque;charset=utf8', 'test', 'test');
+        $pdo = $pdo = Database::getConnection();
         $this->livreRepository = new LivreRepository($pdo);
     }
 
