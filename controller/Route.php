@@ -1,6 +1,8 @@
 <?php
 namespace App\Controller;
+
 use App\Controller\AccueilController;
+use App\Controller\RegisterController;
 
 class Route
 {
@@ -12,6 +14,10 @@ class Route
             case 'accueil':
                 $controller = new AccueilController();
                 $controller->index();
+                break;
+            case 'register':
+                $controller = new RegisterController();
+                $controller->register();
                 break;
             default:
                 echo "<h2>Erreur 404 : page non trouvée</h2>";
