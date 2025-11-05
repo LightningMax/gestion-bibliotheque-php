@@ -1,3 +1,5 @@
+<?php include __DIR__ . '/header.php'; ?>
+
 <?php if (!empty($message)) : ?>
     <p style="color:red;"><?= htmlspecialchars($message) ?></p>
 <?php endif; ?>

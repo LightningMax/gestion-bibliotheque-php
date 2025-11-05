@@ -1,9 +1,4 @@
-<header>
-    <nav>
-        <a href="index.php?action=login">se connecter</a>
-        <a href="index.php?action=register">s'enregistrer</a>
-    </nav>
-</header>
+<?php include __DIR__ . '/header.php'; ?>
 
 <h1>Bienvenue à la bibliothèque</h1>
 

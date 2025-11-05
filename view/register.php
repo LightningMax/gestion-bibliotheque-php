@@ -1,3 +1,5 @@
+<?php include __DIR__ . '/header.php'; ?>
+
 <h2>Inscription</h2>
 
 <?php if (!empty($message)) : ?>
