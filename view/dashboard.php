@@ -7,6 +7,25 @@
     <a href="index.php?action=logout">Se déconnecter</a>
 </p>
 
+<h2>Ajouter un livre</h2>
+
+<?php if (!empty($message)) : ?>
+    <p style="color: green;"><?= htmlspecialchars($message) ?></p>
+<?php endif; ?>
+
+<form action="index.php?action=add-livre" method="post">
+    <label>
+        Titre :
+        <input type="text" name="titre" required>
+    </label><br><br>
+    <label>
+        Auteur :
+        <input type="text" name="auteur" required>
+    </label><br><br>
+    <button type="submit">Ajouter</button>
+</form>
+
+
 <h3>Tous les livres</h3>
 <ul>
 <?php 

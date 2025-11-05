@@ -13,13 +13,16 @@ class LivreRepository
         $this->pdo = $pdo;
     }
 
-    public function ajouter(Livre $livre): bool
+    public function ajouter(string $titre, string $auteur, int $userId): bool
     {
-        $sql = "INSERT INTO livres (titre, auteur) VALUES (:titre, :auteur)";
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->pdo->prepare("
+            INSERT INTO livres (titre, auteur, utilisateur_id)
+            VALUES (:titre, :auteur, :userId)
+        ");
         return $stmt->execute([
-            ':titre' => $livre->getTitre(),
-            ':auteur' => $livre->getAuteur(),
+            ':titre' => $titre,
+            ':auteur' => $auteur,
+            ':userId' => $userId
         ]);
     }
 

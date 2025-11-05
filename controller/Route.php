@@ -40,6 +40,10 @@ class Route
                 $controller = new \App\Controller\DashboardController();
                 $controller->toggleFavori();
                 break;
+            case 'add-livre':
+                $controller = new \App\Controller\DashboardController();
+                $controller->addLivre();
+                break;
             default:
                 echo "<h2>Erreur 404 : page non trouvée</h2>";
                 break;

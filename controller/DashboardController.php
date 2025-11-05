@@ -102,4 +102,25 @@ class DashboardController
     {
         return $this->favorisRepo->trouverFavorisParUtilisateur($_SESSION['user_id']);
     }
+
+    public function addLivre(): void
+    {
+        $message = '';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $titre = trim($_POST['titre'] ?? '');
+            $auteur = trim($_POST['auteur'] ?? '');
+
+            if ($titre === '' || $auteur === '') {
+                $message = "Veuillez remplir le titre et l'auteur.";
+            } else {
+                $this->livreRepo->ajouter($titre, $auteur, $_SESSION['user_id']);
+                $message = "Livre ajouté avec succès !";
+            }
+        }
+
+        $livres = $this->livreRepo->trouverTous();
+        $user_nom = $_SESSION['user_nom'] ?? 'Utilisateur';
+        require __DIR__ . '/../view/dashboard.php';
+    }
+
 }
