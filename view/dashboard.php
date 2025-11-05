@@ -7,17 +7,28 @@
     <a href="index.php?action=logout">Se déconnecter</a>
 </p>
 
-<p>Voici vos livres :</p>
+<h3>Tous les livres</h3>
+<ul>
+<?php 
+$favorisIds = array_map(fn($l) => $l->getId(), $this->mesFavoris() ?? []);
+foreach ($livres as $livre): 
+?>
+    <li>
+        <?= htmlspecialchars($livre->getTitre()) ?> — <?= htmlspecialchars($livre->getAuteur()) ?>
+        <form action="index.php?action=toggle-favori" method="post" style="display:inline;">
+            <input type="hidden" name="livre_id" value="<?= $livre->getId() ?>">
+            <button type="submit">
+                <?= in_array($livre->getId(), $favorisIds) ? 'Retirer des favoris' : 'Ajouter aux favoris' ?>
+            </button>
+        </form>
+    </li>
+<?php endforeach; ?>
+</ul>
 
-<?php if (!empty($livres)): ?>
-    <ul>
-        <?php foreach ($livres as $livre): ?>
-            <li><?= htmlspecialchars($livre->getTitre()) ?> — <?= htmlspecialchars($livre->getAuteur()) ?></li>
-        <?php endforeach; ?>
-    </ul>
-<?php else: ?>
-    <p>Aucun livre trouvé.</p>
-<?php endif; ?>
-
+<h3>Mes favoris</h3>
+<ul>
+<?php foreach ($this->mesFavoris() as $fav): ?>
+    <li><?= htmlspecialchars($fav->getTitre()) ?> — <?= htmlspecialchars($fav->getAuteur()) ?></li>
+<?php endforeach; ?>
 
 <?php include __DIR__ . '/footer.php'; ?>

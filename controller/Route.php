@@ -36,6 +36,10 @@ class Route
                 $controller = new DashboardController();
                 $controller->edit();
                 break;
+            case 'toggle-favori':
+                $controller = new \App\Controller\DashboardController();
+                $controller->toggleFavori();
+                break;
             default:
                 echo "<h2>Erreur 404 : page non trouvée</h2>";
                 break;

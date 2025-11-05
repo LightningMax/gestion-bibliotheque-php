@@ -4,12 +4,15 @@ namespace App\Controller;
 use App\Repository\LivreRepository;
 use App\Repository\UtilisateurRepository;
 use App\Model\Utilisateur;
+use App\Repository\FavorisRepository;
+
 use App\Db\Database;
 
 class DashboardController
 {
     private LivreRepository $livreRepo;
     private UtilisateurRepository $userRepo;
+    private FavorisRepository $favorisRepo;
 
     public function __construct()
     {
@@ -22,6 +25,7 @@ class DashboardController
         $pdo = $pdo = Database::getConnection();
         $this->livreRepo = new LivreRepository($pdo);
         $this->userRepo = new UtilisateurRepository($pdo);
+        $this->favorisRepo = new FavorisRepository($pdo);
     }
 
     public function index(): void
@@ -65,5 +69,37 @@ class DashboardController
         }
 
         require __DIR__ . '/../view/editUser.php';
+    }
+
+    public function toggleFavori(): void
+    {
+        $userId = $_SESSION['user_id'];
+        $livreId = (int)($_POST['livre_id'] ?? 0);
+
+        if ($livreId > 0) {
+            $favoris = $this->favorisRepo->trouverFavorisParUtilisateur($userId);
+            $existe = false;
+            foreach ($favoris as $livre) {
+                if ($livre->getId() === $livreId) {
+                    $existe = true;
+                    break;
+                }
+            }
+
+            if ($existe) {
+                $this->favorisRepo->supprimer($userId, $livreId);
+            } else {
+                $this->favorisRepo->ajouter($userId, $livreId);
+            }
+        }
+
+        header('Location: index.php?action=dashboard');
+        exit;
+    }
+
+    // Méthode pour récupérer les favoris de l'utilisateur connecté
+    public function mesFavoris(): array
+    {
+        return $this->favorisRepo->trouverFavorisParUtilisateur($_SESSION['user_id']);
     }
 }
